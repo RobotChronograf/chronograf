@@ -1,0 +1,302 @@
+/**
+ * ----------------------------------------------------------------------
+ * OPENRGD — TIME CHANNEL MAP SPECIFICATION
+ * ----------------------------------------------------------------------
+ * FILE: time_channels.jsonc
+ * VERSION: 0.1.0
+ *
+ * PURPOSE:
+ *   Define a stable, extensible mapping between:
+ *     - Greek semantic names (Chronos, Kairos, Aion, Metachronos, Eschaton)
+ *     - Compact ASCII codes (CHR_CORE, KAI_EMERGENCY, MCH_ANANKE, etc.)
+ *     - Numeric channel IDs (for logs, protocols, telemetry)
+ *
+ *   This file is the canonical "map of time" for OpenRGD runtimes.
+ *
+ * CONVENTION (16-bit channel_id_hex):
+ *   0xL F PP
+ *   - L  = Layer nibble
+ *          0x1 → CHRONOS
+ *          0x2 → KAIROS
+ *          0x3 → AION
+ *          0x4 → METACHRONOS
+ *          0xF → ESCHATON
+ *   - F  = Family nibble (sub-group within layer)
+ *   - PP = Parameter / channel index within that family
+ * ----------------------------------------------------------------------
+ */
+
+{
+  "meta_group": {
+    "spec_version_semver_str": "0.1.0",
+    "description_str": "Canonical mapping between temporal layers, channel codes, numeric IDs, and Greek semantic names.",
+    "reserved_channels": {
+      "NULL_TIME": "0x0000",
+      "PAN_FUTURE": "0xFFFF",
+      "comment_str": "0x0000 must never be assigned. 0xFFFF is reserved for a future PAN layer or global eschatological extension."
+    },
+    "total_defined_channels_int": 21
+    // NOTE: This SHOULD be auto-computed by the build system from channels_list length.
+  },
+
+  "layers_map": {
+    "CHRONOS": {
+      "layer_id_hex_str": "0x1",
+      "greek_name_str": "Chronos",
+      "description_str": "Irreversible physical time: control loops, clocks, entropy."
+    },
+    "KAIROS": {
+      "layer_id_hex_str": "0x2",
+      "greek_name_str": "Kairos",
+      "description_str": "Subjective and elastic time: cognition, attention, mental flow."
+    },
+    "AION": {
+      "layer_id_hex_str": "0x3",
+      "greek_name_str": "Aion",
+      "description_str": "Collective and historical time: swarms, societies, interaction rhythms."
+    },
+    "METACHRONOS": {
+      "layer_id_hex_str": "0x4",
+      "greek_name_str": "Metachronos",
+      "description_str": "Exotic and quantum time: necessity, crystals, entanglement, growth, superposition, return."
+    },
+    "ESCHATON": {
+      "layer_id_hex_str": "0xF",
+      "greek_name_str": "Eschaton",
+      "description_str": "End-of-life and existential control: when and how an agent ceases to run."
+    }
+  },
+
+  "channels_list": [
+
+    // ---------------------------------------------------------------
+    // CHRONOS (Layer 0x1)
+    // ---------------------------------------------------------------
+    {
+      "channel_id_hex_str": "0x1101",
+      "layer_enum": "CHRONOS",
+      "code_str": "CHR_CORE",
+      "greek_name_str": "Chronos",
+      "label_str": "Physical Core Time",
+      "description_str": "Master physical control loop: primary atomic monotonic tick used for all body/safety updates.",
+      "linked_group_path_str": "chronos_layer.physics_frequency_hz",
+      "priority_level_int": 1
+    },
+    {
+      "channel_id_hex_str": "0x1201",
+      "layer_enum": "CHRONOS",
+      "code_str": "CHR_EVOLUTION",
+      "greek_name_str": "Chronos",
+      "label_str": "Evolutionary Time",
+      "description_str": "Accumulated lifetime usage: wear, engine hours, long-term entropy.",
+      "linked_group_path_str": "chronos_layer.evolution_tracking_group",
+      "priority_level_int": 2
+    },
+    {
+      "channel_id_hex_str": "0x1301",
+      "layer_enum": "CHRONOS",
+      "code_str": "CHR_CAUSAL",
+      "greek_name_str": "Chronos",
+      "label_str": "Causal Reconstruction Time",
+      "description_str": "Temporal window used for retrodiction and causality-consistent sensor fusion.",
+      "linked_group_path_str": "chronos_layer.causality_control_group",
+      "priority_level_int": 1
+    },
+
+    // ---------------------------------------------------------------
+    // KAIROS (Layer 0x2)
+    // ---------------------------------------------------------------
+    {
+      "channel_id_hex_str": "0x2101",
+      "layer_enum": "KAIROS",
+      "code_str": "KAI_BASE",
+      "greek_name_str": "Kairos",
+      "label_str": "Baseline Subjective Time",
+      "description_str": "Default subjective-to-physical time ratio when the agent is in a normal state.",
+      "linked_group_path_str": "kairos_layer.subjective_time_dilation_group.base_factor_float",
+      "priority_level_int": 2
+    },
+    {
+      "channel_id_hex_str": "0x2102",
+      "layer_enum": "KAIROS",
+      "code_str": "KAI_EMERGENCY",
+      "greek_name_str": "Kairos",
+      "label_str": "Emergency Subjective Time",
+      "description_str": "Cognitive acceleration factor used in emergencies (bullet time / high-alert thinking).",
+      "linked_group_path_str": "kairos_layer.subjective_time_dilation_group.emergency_factor_float",
+      "priority_level_int": 1
+    },
+    {
+      "channel_id_hex_str": "0x2103",
+      "layer_enum": "KAIROS",
+      "code_str": "KAI_IDLE",
+      "greek_name_str": "Kairos",
+      "label_str": "Idle Subjective Time",
+      "description_str": "Cognitive slowdown factor used when idle to preserve energy.",
+      "linked_group_path_str": "kairos_layer.subjective_time_dilation_group.idle_factor_float",
+      "priority_level_int": 4
+    },
+    {
+      "channel_id_hex_str": "0x2201",
+      "layer_enum": "KAIROS",
+      "code_str": "KAI_PREDICT",
+      "greek_name_str": "Kairos",
+      "label_str": "Predictive Horizon Time",
+      "description_str": "Maximum future window and resolution for internal simulations and planning.",
+      "linked_group_path_str": "kairos_layer.predictive_horizon_group",
+      "priority_level_int": 2
+    },
+    {
+      "channel_id_hex_str": "0x2301",
+      "layer_enum": "KAIROS",
+      "code_str": "KAI_ONEIRIC",
+      "greek_name_str": "Kairos",
+      "label_str": "Oneiric (Dream) Time",
+      "description_str": "Offline replay and consolidation window used in dream-like learning states.",
+      "linked_group_path_str": "kairos_layer.oneiric_consolidation_group",
+      "priority_level_int": 4
+    },
+
+    // ---------------------------------------------------------------
+    // AION (Layer 0x3)
+    // ---------------------------------------------------------------
+    {
+      "channel_id_hex_str": "0x3101",
+      "layer_enum": "AION",
+      "code_str": "AIO_INTERACTION",
+      "greek_name_str": "Aion",
+      "label_str": "Interaction Rhythm Time",
+      "description_str": "Human-centric timing for turn-taking, pauses, and conversational grace.",
+      "linked_group_path_str": "aion_layer.interaction_rhythm_group",
+      "priority_level_int": 3
+    },
+    {
+      "channel_id_hex_str": "0x3201",
+      "layer_enum": "AION",
+      "code_str": "AIO_SWARM",
+      "greek_name_str": "Aion",
+      "label_str": "Swarm Consensus Time",
+      "description_str": "Logical and latency-aware time model for multi-agent consensus and coordination.",
+      "linked_group_path_str": "aion_layer.swarm_consensus_clock_group",
+      "priority_level_int": 2
+    },
+
+    // ---------------------------------------------------------------
+    // METACHRONOS (Layer 0x4)
+    // ---------------------------------------------------------------
+    {
+      "channel_id_hex_str": "0x4101",
+      "layer_enum": "METACHRONOS",
+      "code_str": "MCH_ANANKE",
+      "greek_name_str": "Ananke",
+      "label_str": "Necessity Time (Imaginary)",
+      "description_str": "Imaginary-time evolution used for convergence, annealing, and ground-state search.",
+      "linked_group_path_str": "metachronos_layer.ananke_group",
+      "priority_level_int": 3
+    },
+    {
+      "channel_id_hex_str": "0x4201",
+      "layer_enum": "METACHRONOS",
+      "code_str": "MCH_ALETHEIA",
+      "greek_name_str": "Aletheia",
+      "label_str": "Time Crystal Unveiling",
+      "description_str": "Crystal-like periodic time used as a highly stable internal metronome.",
+      "linked_group_path_str": "metachronos_layer.aletheia_group",
+      "priority_level_int": 3
+    },
+    {
+      "channel_id_hex_str": "0x4301",
+      "layer_enum": "METACHRONOS",
+      "code_str": "MCH_SYMPATHEIA",
+      "greek_name_str": "Sympatheia",
+      "label_str": "Entangled Connection Time",
+      "description_str": "Non-local temporal correlation between agents (e.g., entangled clocks).",
+      "linked_group_path_str": "metachronos_layer.sympatheia_group",
+      "priority_level_int": 2
+    },
+    {
+      "channel_id_hex_str": "0x4401",
+      "layer_enum": "METACHRONOS",
+      "code_str": "MCH_ENARGEIA",
+      "greek_name_str": "Enargeia",
+      "label_str": "Vivid Presence Time",
+      "description_str": "Body-dynamics-induced warping of subjective time (acceleration, vibration, stress).",
+      "linked_group_path_str": "metachronos_layer.enargeia_group",
+      "priority_level_int": 3
+    },
+    {
+      "channel_id_hex_str": "0x4501",
+      "layer_enum": "METACHRONOS",
+      "code_str": "MCH_PHYSIS",
+      "greek_name_str": "Physis",
+      "label_str": "Growth / Morphological Time",
+      "description_str": "Morphology-driven rhythms where body evolution acts as a temporal clock.",
+      "linked_group_path_str": "metachronos_layer.physis_group",
+      "priority_level_int": 3
+    },
+    {
+      "channel_id_hex_str": "0x4601",
+      "layer_enum": "METACHRONOS",
+      "code_str": "MCH_HYPOSTASIS",
+      "greek_name_str": "Hypostasis",
+      "label_str": "Potentiality / Superposition Time",
+      "description_str": "Multi-future superposition horizon used for advanced planning.",
+      "linked_group_path_str": "metachronos_layer.hypostasis_group",
+      "priority_level_int": 3
+    },
+    {
+      "channel_id_hex_str": "0x4701",
+      "layer_enum": "METACHRONOS",
+      "code_str": "MCH_PALINGENESIA",
+      "greek_name_str": "Palingenesia",
+      "label_str": "Return / Loop Time",
+      "description_str": "Closed-timelike-curve-style internal simulations for ‘what if I could go back’ reasoning.",
+      "linked_group_path_str": "metachronos_layer.palingenesia_group",
+      "priority_level_int": 4
+    },
+
+    // ---------------------------------------------------------------
+    // ESCHATON (Layer 0xF)
+    // ---------------------------------------------------------------
+    {
+      "channel_id_hex_str": "0xF000",
+      "layer_enum": "ESCHATON",
+      "code_str": "ESC_PAN_REQUEST",
+      "greek_name_str": "Eschaton",
+      "label_str": "PAN Layer Request",
+      "description_str": "Reserved meta-channel to signal a request for a future PAN layer or global eschatological extension.",
+      "linked_group_path_str": "",
+      "priority_level_int": 1
+    },
+    {
+      "channel_id_hex_str": "0xF101",
+      "layer_enum": "ESCHATON",
+      "code_str": "ESC_LIVE",
+      "greek_name_str": "Eschaton",
+      "label_str": "Liveness Permission",
+      "description_str": "Global existential gate: whether this agent is still allowed to run cognition.",
+      "linked_group_path_str": "eschaton_control_group.liveness_permission_bool",
+      "priority_level_int": 1
+    },
+    {
+      "channel_id_hex_str": "0xF102",
+      "layer_enum": "ESCHATON",
+      "code_str": "ESC_POLICY",
+      "greek_name_str": "Eschaton",
+      "label_str": "End-of-Life Policy",
+      "description_str": "High-level policy that defines how the agent should cease to exist.",
+      "linked_group_path_str": "eschaton_control_group.end_of_life_policy_enum",
+      "priority_level_int": 1
+    },
+    {
+      "channel_id_hex_str": "0xF103",
+      "layer_enum": "ESCHATON",
+      "code_str": "ESC_GRACE",
+      "greek_name_str": "Eschaton",
+      "label_str": "Graceful Shutdown Time",
+      "description_str": "Time window granted for safe posture, log flushing, and clean shutdown.",
+      "linked_group_path_str": "eschaton_control_group.graceful_shutdown_timeout_seconds_float",
+      "priority_level_int": 1
+    }
+  ]
+}

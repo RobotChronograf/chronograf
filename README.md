@@ -1,59 +1,81 @@
-# Chronograf (RGC)
+Universal Temporal Kernel for Embodied AI & Robotics
 
-Chronograf — the temporal synchronization and time-kernel subsystem for embodied AI and robotic cognition.
+Chronograf is the temporal synchronization subsystem of embodied AI.
+It defines how a robot perceives, measures, dilates, and distributes time, through the Robot ChronoGraph Specification (RGC).
 
-This repository contains:
+This repository includes:
 
-- The **Chronograf Python CLI** (sync & manifest builder)
-- The **Robot ChronoGraph Specification (RGC)** files
-- The **Time Kernel**, **Time Channels**, and **Time Topology** definitions
-- Tooling for **manifest hashing**, **integrity validation**, and **spec regeneration**
+The Chronograf Python CLI (chronograf)
 
----
+The full RGC Specification
 
-## 🛠️ Installation
+time_kernel.rcg – physical & cognitive time model
 
-```
+time_channels.rcg – canonical temporal channel map
+
+time_topology.rcg – directed temporal dependency graph
+
+Tools for manifest hashing, integrity validation, and spec regeneration
+
+Chronograf is the temporal backbone for robotics, distributed AI systems, and inter-agent cognition.
+
+🛠️ Installation
+
+Chronograf is available on PyPI:
+
 pip install chronograf
-```
 
----
+🚀 Basic Usage
 
-## 🚀 Basic Usage
+Rebuild and synchronize the robot’s temporal manifest:
 
-Synchronize and rebuild the Chronograf manifest:
-
-```
 chronograf sync --spec-dir spec/00_core/chronograf
-```
 
-This updates:
 
-- `chronograf_manifest.rcg`
-- Injects fresh SHA256 hashes  
-- Refreshes timestamps  
-- Performs structural validation
+This command automatically:
 
----
+Regenerates chronograf_manifest.rcg
 
-## 📂 Repository Structure
+Computes fresh SHA256 checksums
 
-```
+Updates timestamps
+
+Validates structure & consistency
+
+Ensures runtime integrity before deployment
+
+📂 Repository Structure
 chronograf/
- ├── src/robotchronograf/        # Python CLI sources
- ├── spec/00_core/chronograf/    # Core RGC spec (kernel, channels, topology)
+ ├── src/robotchronograf/            # Python CLI & runtime
+ │
+ ├── spec/
+ │   └── 00_core/
+ │       └── chronograf/
+ │           ├── layers/             # RGC temporal definition files
+ │           │   ├── time_kernel.rcg
+ │           │   ├── time_channels.rcg
+ │           │   └── time_topology.rcg
+ │           │
+ │           ├── manifest/
+ │           │   └── chronograf_manifest.rcg
+ │           │
+ │           └── tools/
+ │               ├── build_chronograf.py
+ │               └── validate_chronograf.py
+ │
+ ├── LICENSE
  ├── README.md
- ├── pyproject.toml
- └── LICENSE
-```
+ └── pyproject.toml
 
----
+🧪 Status
 
-## 📜 License
+Chronograf RGC v0.1.0 — Public Draft
+Suitable for research, prototyping, simulation, and academic robotics.
 
-**Polyform Noncommercial License 1.0.0**
+📜 License
 
-You may use this software for **noncommercial purposes**.  
-Commercial usage requires a separate agreement.
+Polyform Noncommercial License 1.0.0
+This software is free for noncommercial use.
+Commercial integration requires a separate license agreement.
 
-(c) 2025 — Pasquale Ranieri (RobotChronograf)
+© 2025 – Pasquale Ranieri (RobotChronograf)

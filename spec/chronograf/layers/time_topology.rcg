@@ -1,0 +1,281 @@
+/**
+ * ----------------------------------------------------------------------
+ * OPENRGD — TIME TOPOLOGY GRAPH (CHRONOGRAPH MODEL)
+ * ----------------------------------------------------------------------
+ * FILE: time_topology.jsonc
+ * VERSION: 0.1.0
+ *
+ * PURPOSE:
+ *   Defines the wiring diagram of the Time Kernel:
+ *   - HOW temporal loops are scheduled (frequencies, priorities, domains)
+ *   - HOW temporal channels depend on each other (survival dependencies)
+ *   - HOW temporal signals flow (consciousness, social sync, entropy)
+ *   - HOW anomalies trigger circuit-breaker behaviors
+ *
+ *   It complements:
+ *   - time_kernel.jsonc   → what time IS (layers, parameters)
+ *   - time_channels.jsonc → how time is NAMED and ADDRESSED
+ *   - time_topology.jsonc → how time FLOWS and FAILS
+ * ----------------------------------------------------------------------
+ */
+
+{
+  "meta_group": {
+    "topology_id_str": "temporal_flow_v1",
+    "spec_version_semver_str": "0.1.0",
+    "description_str": "Topological model of execution loops, temporal dependencies, and signal flows in the OpenRGD Time Kernel."
+  },
+
+  // =================================================================
+  // 1. RUNTIME MODES
+  //    How time is sourced in different environments.
+  // =================================================================
+  "modes_group": {
+    "REAL_HW": {
+      "description_str": "Robot running on physical hardware.",
+      "chronos_source_enum": "SYSTEM_MONOTONIC",
+      "simulation_time_enabled_bool": false
+    },
+    "SIMULATION": {
+      "description_str": "Robot running inside a physics simulator.",
+      "chronos_source_enum": "EXTERNAL_SIMULATOR",
+      "simulation_time_enabled_bool": true
+    }
+  },
+
+  // =================================================================
+  // 2. CORE EXECUTION LOOPS
+  //    Who ticks at which frequency, and which domains they drive.
+  // =================================================================
+  "loops_list": [
+    {
+      "loop_id_str": "loop_chronos_core",
+      "label_str": "Chronos Core Loop",
+      "driven_by_channel_code_str": "CHR_CORE",
+      "target_frequency_hz_float": 1000.0,
+      "priority_enum": "HIGHEST",
+      "updates_domains_list": ["D01_FOUNDATION", "D02_OPERATION"],
+      "notes_str": "Low-level body control, reflex safety, sensor readout."
+    },
+    {
+      "loop_id_str": "loop_kairos_cognition",
+      "label_str": "Kairos Cognition Loop",
+      "driven_by_channel_code_str": "KAI_BASE",
+      "target_frequency_hz_float": 10.0,
+      "priority_enum": "HIGH",
+      "updates_domains_list": ["D03_AGENCY", "D04_VOLITION"],
+      "notes_str": "Goal evaluation, planning, intent selection based on subjective time."
+    },
+    {
+      "loop_id_str": "loop_aion_social",
+      "label_str": "Aion Social/Swarm Loop",
+      "driven_by_channel_code_str": "AIO_SWARM",
+      "target_frequency_hz_float": 2.0,
+      "priority_enum": "MEDIUM",
+      "updates_domains_list": ["D06_ETHER"],
+      "notes_str": "Swarm synchronization, consensus, multi-agent coordination."
+    },
+    {
+      "loop_id_str": "loop_kairos_oneiric",
+      "label_str": "Kairos Oneiric Loop",
+      "driven_by_channel_code_str": "KAI_ONEIRIC",
+      "target_frequency_hz_float": 1.0,
+      "priority_enum": "LOW",
+      "updates_domains_list": ["D03_AGENCY", "D05_EVOLUTION"],
+      "activation_condition_str": "IDLE_OR_SCHEDULED",
+      "notes_str": "Offline replay, consolidation, dream-like learning when the agent is idle or explicitly scheduled."
+    }
+  ],
+
+  // =================================================================
+  // 3. LOOP-LEVEL DEPENDENCIES
+  //    Who should tick before whom (scheduler hints).
+  // =================================================================
+  "dependencies_list": [
+    {
+      "upstream_loop_id_str": "loop_chronos_core",
+      "downstream_loop_id_str": "loop_kairos_cognition",
+      "relationship_enum": "DRIVES",
+      "notes_str": "Cognition uses the latest physical state from Chronos."
+    },
+    {
+      "upstream_loop_id_str": "loop_kairos_cognition",
+      "downstream_loop_id_str": "loop_aion_social",
+      "relationship_enum": "INFORMS",
+      "notes_str": "Swarm logic may use current intentions/decisions from cognition."
+    },
+    {
+      "upstream_loop_id_str": "loop_chronos_core",
+      "downstream_loop_id_str": "loop_kairos_oneiric",
+      "relationship_enum": "CONSTRAINS",
+      "notes_str": "Oneiric replay must respect current physical safety constraints."
+    }
+  ],
+
+  // =================================================================
+  // 4. DOMAIN → TIME BINDINGS
+  //    Which domain primarily lives in which temporal channel.
+  // =================================================================
+  "domains_time_binding_group": {
+    "D01_FOUNDATION": {
+      "primary_time_channel_code_str": "CHR_CORE",
+      "aux_time_channels_codes_list": []
+    },
+    "D02_OPERATION": {
+      "primary_time_channel_code_str": "CHR_CORE",
+      "aux_time_channels_codes_list": ["CHR_CAUSAL"]
+    },
+    "D03_AGENCY": {
+      "primary_time_channel_code_str": "KAI_BASE",
+      "aux_time_channels_codes_list": ["KAI_PREDICT", "KAI_ONEIRIC"]
+    },
+    "D04_VOLITION": {
+      "primary_time_channel_code_str": "KAI_BASE",
+      "aux_time_channels_codes_list": []
+    },
+    "D05_EVOLUTION": {
+      "primary_time_channel_code_str": "CHR_EVOLUTION",
+      "aux_time_channels_codes_list": ["MCH_PHYSIS"]
+    },
+    "D06_ETHER": {
+      "primary_time_channel_code_str": "AIO_SWARM",
+      "aux_time_channels_codes_list": ["AIO_INTERACTION", "MCH_SYMPATHEIA"]
+    }
+  },
+
+  // =================================================================
+  // 5. CRITICAL CHANNEL DEPENDENCIES (BACKBONE)
+  //    "Who keeps whom sane?" — survival relationships between channels.
+  // =================================================================
+  "dependencies_map": {
+    // KAIROS (Mind) cannot exist without CHRONOS (Body).
+    "KAI_BASE": {
+      "depends_on_channel_code_str": "CHR_CORE",
+      "dependency_type_enum": "HARD_REALTIME",
+      "failure_behavior_enum": "IMMEDIATE_PANIC",
+      "description_str": "If the core physical clock dies, subjective time must stop immediately to avoid inconsistent cognition."
+    },
+
+    // AION (Society) depends on KAIROS (Mind).
+    "AIO_INTERACTION": {
+      "depends_on_channel_code_str": "KAI_BASE",
+      "dependency_type_enum": "SOFT_ASYNCHRONOUS",
+      "failure_behavior_enum": "FALLBACK_TO_SILENCE",
+      "description_str": "If cognition lags or stalls, suspend social interaction instead of crashing the whole robot."
+    },
+
+    // METACHRONOS (Exotic) depends on CHRONOS (Body).
+    "MCH_ALETHEIA": {
+      "depends_on_channel_code_str": "CHR_CORE",
+      "dependency_type_enum": "HARD_PHYSICAL",
+      "failure_behavior_enum": "DECOHERENCE",
+      "description_str": "Time-crystal-like timing requires a stable physical substrate; if Chronos becomes unstable, drop crystal timing."
+    }
+  },
+
+  // =================================================================
+  // 6. SIGNAL FLOWS (THE RIVER OF TIME)
+  //    High-level DAGs describing how temporal signals propagate.
+  // =================================================================
+  "signal_flows_list": [
+    // FLOW A: The Mainstream of Consciousness
+    // Physics -> Subjectivity -> Planning -> Actuation
+    {
+      "flow_name_str": "CONSCIOUSNESS_STREAM",
+      "priority_int": 100,
+      "description_str": "From raw physical time, through subjective experience, into predicted futures and back into physical action.",
+      "stages_list": [
+        {
+          "from_channel_code_str": "CHR_CORE",
+          "to_channel_code_str": "KAI_BASE",
+          "transform_str": "TIME_DILATION_FUNC"
+        },
+        {
+          "from_channel_code_str": "KAI_BASE",
+          "to_channel_code_str": "KAI_PREDICT",
+          "transform_str": "PROJECTION_FUNC"
+        },
+        {
+          "from_channel_code_str": "KAI_PREDICT",
+          "to_channel_code_str": "CHR_CAUSAL",
+          "transform_str": "ACTUATION_COMMIT"
+        }
+      ]
+    },
+
+    // FLOW B: The Social Synchronization Loop
+    // Subjective Time -> Interaction Rhythm -> Swarm Consensus -> Physical Turn-Taking
+    {
+      "flow_name_str": "SOCIAL_SYNC_LOOP",
+      "priority_int": 80,
+      "description_str": "How inner timing shapes interaction with humans and swarms, and then returns to physical motion.",
+      "stages_list": [
+        {
+          "from_channel_code_str": "KAI_BASE",
+          "to_channel_code_str": "AIO_INTERACTION",
+          "transform_str": "RHYTHM_ADAPTATION"
+        },
+        {
+          "from_channel_code_str": "AIO_INTERACTION",
+          "to_channel_code_str": "AIO_SWARM",
+          "transform_str": "CONSENSUS_WAIT"
+        },
+        {
+          "from_channel_code_str": "AIO_SWARM",
+          "to_channel_code_str": "CHR_CORE",
+          "transform_str": "PHYSICAL_TURN_TAKING"
+        }
+      ]
+    },
+
+    // FLOW C: The Evolutionary Feedback
+    // Physics -> Wear & Tear -> Morphology -> Perception
+    {
+      "flow_name_str": "ENTROPY_FEEDBACK",
+      "priority_int": 10,
+      "description_str": "How cumulative wear alters morphology and, in turn, the vividness of perception.",
+      "stages_list": [
+        {
+          "from_channel_code_str": "CHR_CORE",
+          "to_channel_code_str": "CHR_EVOLUTION",
+          "transform_str": "ACCUMULATION"
+        },
+        {
+          "from_channel_code_str": "CHR_EVOLUTION",
+          "to_channel_code_str": "MCH_PHYSIS",
+          "transform_str": "DEGRADATION_MAPPING"
+        },
+        {
+          "from_channel_code_str": "MCH_PHYSIS",
+          "to_channel_code_str": "MCH_ENARGEIA",
+          "transform_str": "SENSORY_DAMPENING"
+        }
+      ]
+    }
+  ],
+
+  // =================================================================
+  // 7. TOPOLOGICAL SAFETY BREAKERS
+  //    Circuit breakers for temporal anomalies on flows.
+  // =================================================================
+  "circuit_breakers_list": [
+    {
+      "monitor_flow_str": "CONSCIOUSNESS_STREAM",
+      "condition_str": "END_TO_END_LATENCY_MS > 50",
+      "action_enum": "TRIGGER_KAI_EMERGENCY",
+      "description_str": "If the consciousness stream becomes too slow, switch to emergency subjective-time factor (Matrix mode)."
+    },
+    {
+      "monitor_flow_str": "SOCIAL_SYNC_LOOP",
+      "condition_str": "DESYNC_MS > 3000",
+      "action_enum": "RESET_AIO_INTERACTION",
+      "description_str": "If social rhythm is desynchronized for too long, reset interaction state to avoid awkward or stuck behavior."
+    },
+    {
+      "monitor_flow_str": "ENTROPY_FEEDBACK",
+      "condition_str": "DEGRADATION_LEVEL > THRESHOLD",
+      "action_enum": "RAISE_MAINTENANCE_FLAG",
+      "description_str": "If wear-driven changes accumulate beyond a safe margin, request human or automated maintenance."
+    }
+  ]
+}

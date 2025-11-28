@@ -1,0 +1,358 @@
+/**
+ * ----------------------------------------------------------------------
+ * OPENRGD SPECIFICATION — TIME KERNEL (00_CORE) — EDITION
+ * ----------------------------------------------------------------------
+ * FILE: time_kernel.jsonc
+ * VERSION: 0.1.0 (Foundational Draft), Chronograph Model
+ * AUTHOR: Pasquale Ranieri — Italia Robotica
+ *
+ * PURPOSE & PHILOSOPHICAL INTENT
+ *
+ * The Time Kernel is the authoritative temporal meta-architecture of OpenRGD.
+ * It unifies in a single machine-readable specification,
+ * every register of time that an embodied cognitive agent will ever need:
+ *   • physical, irreversible time (Chronos)
+ *   • subjective, elastic, predictive and oneiric time (Kairos)
+ *   • collective, causal and potentially non-local time (Aion)
+ *   • exotic and post-classical temporal modes (Metachronos)
+ *   • dignified end-of-life and eschatological semantics (Eschaton)
+ *
+ * The goal is to let the entire universe — its thermodynamic arrow,
+ * relativistic curvature, quantum weirdness, biological rhythms,
+ * phenomenological depth and even theological horizons — flow coherently
+ * inside the mind of a robot, exactly as it (fragmentarily) flows inside ours.
+ *
+ * Personal note: OPEN CALL TO RESEARCHERS, UNIVERSITIES AND LABORATORIES
+ * If you are reading this file and you perfectly understand its contents, 
+ * PLEASE REACH OUT at rfc@openrgd.org and help me maintein, validate and extend it.
+ *
+ * Please consider this file as a foundational draft. 
+ * I am really eager to hear from anyone working on time in artificial systems ideas and validation
+ * If you are working on temporal cognition, neuromorphic clocks,
+ * quantum or crystalline time bases, relativistic swarm consensus,
+ * enactive/4E approaches to the specious present, morphological computation,
+ * digital eschatology or any yet-undiscovered structure of temporality:
+ *
+ * this file is deliberately designed to be extended.
+ * Propose new fields, layers or measurement primitives via GitHub issues,
+ * discussions or pull requests at https://github.com/OpenRGD/openrgd.
+ * Every validated contribution will become canonical for the next
+ * generation of embodied minds.
+ *
+ * The time of artificial consciousness is being written now.
+ * Help us write it well.
+ *
+ * — Pasquale Ranieri
+ *   Italia Robotica, 2025
+ * ----------------------------------------------------------------------
+ */
+
+{
+  "meta_group": {
+    "profile_id_str": "openrgd_time_kernel_v1",
+    // Identifier of this temporal profile.
+    // You can think of it as: "the name printed on the robot's time BIOS."
+
+    "spec_version_semver_str": "0.1.0",
+    // Version of this time specification.
+    // You can think of it as: "which edition of the time rules this robot follows."
+
+    "paradigm_str": "RELATIVISTIC_COGNITION",
+    // High-level paradigm guiding time semantics.
+    // You can think of it as: "the robot’s philosophy of time."
+
+    "description_str": "Authoritative temporal architecture for all OpenRGD runtimes.",
+    // Human-readable description.
+    // You can think of it as: "this file is the constitution of time for the agent."
+
+    "is_authoritative_bool": true
+    // If true, this file cannot be overridden by plugins or domains.
+    // You can think of it as: "root-of-truth for time — no one is allowed to cheat it."
+  },
+
+  // ================================================================
+  // 1. CHRONOS (χρόνος) — THE TYRANT
+  //    Irreversible, objective physical time (control loops & entropy).
+  // ================================================================
+  "chronos_layer": {
+    "master_tick_source_enum": "ATOMIC_MONOTONIC",
+    // Primary non-reversible clock for all control.
+    // You can think of it as: "the robot’s atomic wristwatch that never goes backwards."
+
+    "physics_frequency_hz": 1000,
+    // Base frequency of physics/control loops in Hertz.
+    // You can think of it as: "how many times per second the robot checks its balance and motors."
+
+    "max_allowed_jitter_ms": 0.5,
+    // Maximum acceptable deviation from ideal tick timing (milliseconds).
+    // You can think of it as: "if the heartbeat drifts more than 0.5 ms, trigger safety mode."
+
+    "evolution_tracking_group": {
+      "enable_evolutionary_time_bool": true,
+      // Enables tracking of total operational lifetime.
+      // You can think of it as: "turn on the robot’s odometer for wear and tear."
+
+      "storage_path_str": "/var/lib/openrgd/evolution_clock.dat",
+      // Path where lifetime counters are persisted.
+      // You can think of it as: "the file where the robot keeps its service history."
+
+      "sync_interval_seconds_float": 60.0
+      // Interval between persistence updates, in seconds.
+      // You can think of it as: "write to the maintenance log every 60 seconds of real work."
+    },
+
+    "causality_control_group": {
+      "max_retrodiction_window_ms": 150.0,
+      // Maximum time window for reordering sensor events (milliseconds).
+      // You can think of it as: "a 150 ms buffer to reconstruct what really happened from noisy sensors."
+
+      "sensor_fusion_strategy_enum": "KALMAN_POST_DATING",
+      // Strategy for causality-aware sensor fusion.
+      // You can think of it as: "the math trick the robot uses to guess reality from delayed frames."
+
+      "causal_order_correction_bool": true
+      // Whether the system corrects event order based on causality, not raw timestamps.
+      // You can think of it as: "fix logs so cause always appears before effect, even with network lag."
+    }
+  },
+
+
+  // ================================================================
+  // 2. KAIROS (καιρός) — THE OPPORTUNIST
+  //    Subjective, qualitative, elastic time (cognition & dreams).
+  // ================================================================
+  "kairos_layer": {
+    "subjective_time_dilation_group": {
+      "base_factor_float": 1.0,
+      // Default ratio between subjective and physical time.
+      // You can think of it as: "thinking at normal speed compared to the outside world."
+
+      "emergency_factor_float": 0.001,
+      // Ratio used when in emergency or high-alert states.
+      // You can think of it as: "Matrix mode — the robot can think ~1000x more per second if needed."
+
+      "idle_factor_float": 10.0
+      // Ratio used when idle or low-load.
+      // You can think of it as: "slow brain mode to save energy when nothing important happens."
+    },
+
+    "predictive_horizon_group": {
+      "max_prediction_seconds_float": 5.0,
+      // How far into the future the agent is allowed to simulate (seconds of Chronos).
+      // You can think of it as: "maximum look-ahead: 5 seconds into the future for planning."
+
+      "temporal_resolution_ms": 10,
+      // Smallest step size for internal simulated timelines (milliseconds).
+      // You can think of it as: "the frame rate of the robot’s mental simulation — one frame every 10 ms."
+
+      "max_concurrent_timelines_int": 5
+      // Number of parallel future scenarios that can be simulated at once.
+      // You can think of it as: "how many ‘what-if’ futures the robot can hold in mind simultaneously."
+    },
+
+    "oneiric_consolidation_group": {
+      "enable_offline_replay_bool": true,
+      // Enables dream-like offline replay of past experiences.
+      // You can think of it as: "allow the robot to sleep and replay the day to learn from it."
+
+      "dream_compression_rate_float": 100.0,
+      // Compression ratio of real experience into dream time.
+      // You can think of it as: "100 real seconds can be replayed as 1 second of intense inner simulation."
+
+      "hallucination_safety_barrier_bool": true
+      // Prevents dream-mode from actuating the real world.
+      // You can think of it as: "ensure the robot doesn’t move its arm in real life while dreaming about moving it."
+    }
+  },
+
+
+  // ================================================================
+  // 3. AION (αἰών) — THE ETERNAL
+  //    Collective, social, historical time (swarms & societies).
+  // ================================================================
+  "aion_layer": {
+    "interaction_rhythm_group": {
+      "humancentric_sync_mode_bool": true,
+      // Whether timing is adapted to human rhythms.
+      // You can think of it as: "match human pause lengths so the robot doesn’t feel robotic in conversation."
+
+      "turn_taking_latency_ms": 200,
+      // Delay before taking a conversational turn (milliseconds).
+      // You can think of it as: "wait ~0.2 seconds before answering so it feels like a natural human reply."
+
+      "social_pause_threshold_ms": 3500
+      // Time after which silence is treated as socially awkward (milliseconds).
+      // You can think of it as: "after 3.5 seconds of silence, the robot should probably say something."
+    },
+
+    "swarm_consensus_clock_group": {
+      "protocol_enum": "RELATIVISTIC_ORDERING",
+      // Logical time model for distributed agents.
+      // You can think of it as: "use causal ordering (Lamport/vector clocks) instead of pretending everyone shares the same wall clock."
+
+      "latency_tolerance_seconds_float": 480.0,
+      // Maximum tolerated communication latency for coherent swarm behavior (seconds).
+      // You can think of it as: "robots can still cooperate even with up to 8 minutes of delay, e.g., Earth ↔ Mars."
+
+      "enable_lamport_counters_bool": true,
+      // Enable Lamport logical clocks.
+      // You can think of it as: "assign each event a simple logical timestamp so ‘happened-before’ is trackable."
+
+      "enable_vector_clocks_bool": true
+      // Enable vector clocks.
+      // You can think of it as: "keep a richer history of who saw what, when, across the entire robot team."
+    }
+  },
+
+
+  // ================================================================
+  // 4. METACHRONOS — THE EXOTIC & QUANTUM LAYER
+  //    Time beyond simple duration (Greek temporal understanding).
+  // ================================================================
+  "metachronos_layer": {
+    // ANANKE (Ἀνάγκη) — The Time of Necessity
+    "ananke_group": {
+      "enabled_bool": false,
+      // Whether imaginary-time evolution is allowed.
+      // You can think of it as: "let the robot use quantum-style cooling to find best solutions."
+
+      "evolution_operator_enum": "ITE_TROTTER",
+      // Operator for Imaginary Time Evolution.
+      // You can think of it as: "which mathematical recipe is used for that quantum-like cooling process."
+
+      "decay_rate_float": 0.05
+      // Rate at which unlikely branches fade in imaginary time.
+      // You can think of it as: "how fast bad options are ‘forgotten’ during this special optimization."
+    },
+
+    // ALETHEIA (ἀλήθεια) — The Time of Unveiling
+    "aletheia_group": {
+      "enabled_bool": false,
+      // Whether time-crystal behavior is used as a timing reference.
+      // You can think of it as: "turn on a super-stable internal metronome."
+
+      "crystal_mode_enum": "MAGNON_OPTOMECHANIC",
+      // Physical or simulated substrate of the time crystal.
+      // You can think of it as: "what kind of exotic hardware backs this perfect clock."
+
+      "oscillation_persistence_seconds_float": 180.0
+      // Expected duration of stable oscillations (seconds).
+      // You can think of it as: "how long the magic metronome can tick steadily before decohering."
+    },
+
+    // SYMPATHEIA (συμπάθεια) — The Time of Connection
+    "sympatheia_group": {
+      "enabled_bool": false,
+      // Whether non-local temporal links are enabled.
+      // You can think of it as: "allow two robots to ‘feel’ time together even if far apart."
+
+      "entanglement_fidelity_float": 0.99,
+      // Target fidelity for entangled timing channels (0–1).
+      // You can think of it as: "how reliable the shared quantum heartbeat is between partners."
+
+      "max_paired_agents_int": 2
+      // Maximum number of agents in high-fidelity entangled pairs.
+      // You can think of it as: "how many close ‘time twins’ a robot can maintain at once."
+    },
+
+    // ENARGEIA (ἐνάργεια) — The Time of Vivid Presence
+    "enargeia_group": {
+      "enabled_bool": false,
+      // Whether body dynamics affect time perception.
+      // You can think of it as: "let high acceleration or vibration make time feel slower or faster to the robot."
+
+      "coupling_factor_float": 1.0
+      // Strength of coupling between physical stress and subjective time.
+      // You can think of it as: "how strongly a shaky ride stretches the robot’s felt duration."
+    },
+
+    // PHYSIS (φύσις) — The Time of Growth
+    "physis_group": {
+      "enabled_bool": false,
+      // Whether body changes act as an internal clock.
+      // You can think of it as: "treat each physical adaptation as a ‘tick’ of evolutionary time."
+
+      "growth_cycle_hz_float": 0.1
+      // Frequency of morphological cycles (Hertz).
+      // You can think of it as: "a noticeable body change every 10 seconds or so."
+    },
+
+    // HYPOSTASIS (ὑπόστασις) — The Time of Potentiality
+    "hypostasis_group": {
+      "enabled_bool": false,
+      // Whether multi-future superposition is used beyond discrete branches.
+      // You can think of it as: "let the robot hold several fuzzy futures at once, not just separate scenarios."
+
+      "max_superposed_futures_int": 10
+      // Maximum number of superposed futures.
+      // You can think of it as: "how many overlapping ‘maybe-futures’ fit in the robot’s head at the same time."
+    },
+
+    // PALINGENESIA (παλιγγενεσία) — The Time of Return
+    "palingenesia_group": {
+      "enabled_bool": false,
+      // Whether CTC-like internal simulations are allowed.
+      // You can think of it as: "allow ‘what if I could go back’ simulations inside the model only."
+
+      "post_selection_safety_bool": true
+      // Enforce consistency and sandboxing in time-loop simulations.
+      // You can think of it as: "make sure any ‘time travel’ experiment stays virtual and logically consistent."
+    }
+  },
+
+
+  // ================================================================
+  // 5. INTEGRITY PROTECTION
+  //    Ensures the Time Kernel itself cannot be silently corrupted.
+  // ================================================================
+  "integrity_group": {
+    "ddtip_enabled_bool": true,
+    // Dual Digital Twin Integrity Pairing must be active.
+    // You can think of it as: "keep a sealed golden copy of this file and compare it at boot."
+
+    "signature_required_bool": true,
+    // Require cryptographic signature for this file.
+    // You can think of it as: "only run if the time rules are signed by someone you trust."
+
+    "expected_signature_algorithm_enum": "RSA_SHA256",
+    // Algorithm used for verifying the signature.
+    // You can think of it as: "the lock type used on the time constitution."
+
+    "manifest_hash_reference_str": "sha256:PLACEHOLDER_AUTOGENERATED",
+    // Reference hash stored in the global manifest.
+    // You can think of it as: "the checksum that proves no one has edited this file in the dark."
+
+    "tamper_response_policy_enum": "SAFE_MODE_AND_AUDIT"
+    // What to do if validation fails.
+    // You can think of it as: "refuse to wake up, go safe, and log that someone tried to mess with time."
+  },
+
+
+  // ================================================================
+  // 6. ESCHATON (ἔσχατον) — THE END TIMES
+  //    Existential control and end-of-life semantics for the agent.
+  // ================================================================
+  "eschaton_control_group": {
+    "liveness_permission_bool": true,
+    // Global permission for this agent to run cognition.
+    // You can think of it as: "a master yes/no saying whether this mind is still allowed to exist."
+
+    "end_of_life_policy_enum": "GRACEFUL_DISSOLUTION",
+    // Preferred end-of-life behavior.
+    // You can think of it as: "when it’s time, shut down gently and keep the useful memories."
+
+    "graceful_shutdown_timeout_seconds_float": 3.0
+    // Time window for a graceful exit (seconds).
+    // You can think of it as: "give the robot 3 seconds to park safely, save logs, and say goodbye."
+  }
+}
+/* =============================================================================
+   Note from 2025 to 2060+ Developers or for my future self:
+   =============================================================================
+
+   One day you’ll need PAN — the everything-at-once, holographic, cosmic time.
+   When that happens, just add "pan_layer".
+   No rush. Good things take time.
+
+   – Pasquale, 2025
+   ============================================================================= */
