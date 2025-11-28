@@ -1,81 +1,59 @@
-Universal Temporal Kernel for Embodied AI & Robotics
+Robot Chronograf (RGC)
 
-Chronograf is the temporal synchronization subsystem of embodied AI.
-It defines how a robot perceives, measures, dilates, and distributes time, through the Robot ChronoGraph Specification (RGC).
+Robot Chronograf is a Temporal Operating System (TOS) for embodied artificial agents. It moves time management from an implicit dependency (system clock) to an explicit architectural layer, allowing robots to synchronize physical motor loops, cognitive planning, and social interactions coherently.
 
-This repository includes:
+Note: This is the Python reference implementation of the RGC engine.
 
-The Chronograf Python CLI (chronograf)
+🚀 Features
 
-The full RGC Specification
+Multi-Layer Ontology: Native support for Chronos (Physical), Kairos (Cognitive), Aion (Social), and Metachronos (Exotic) time layers.
 
-time_kernel.rcg – physical & cognitive time model
+RGC-16 Encoding: Fast 16-bit channel addressing for temporal signals (0x1001, 0x3F00, etc.).
 
-time_channels.rcg – canonical temporal channel map
+OpenRGD Integration: Parses OpenRGD definition files to auto-configure temporal topology.
 
-time_topology.rcg – directed temporal dependency graph
+Time Dilation: APIs to programmatically slow down or speed up subjective cognitive time relative to physical ticks.
 
-Tools for manifest hashing, integrity validation, and spec regeneration
+📦 Installation
 
-Chronograf is the temporal backbone for robotics, distributed AI systems, and inter-agent cognition.
-
-🛠️ Installation
-
-Chronograf is available on PyPI:
-
-pip install chronograf
-
-🚀 Basic Usage
-
-Rebuild and synchronize the robot’s temporal manifest:
-
-chronograf sync --spec-dir spec/00_core/chronograf
+pip install robot-chronograf
 
 
-This command automatically:
+⚡ Quick Start
 
-Regenerates chronograf_manifest.rcg
+import chronograf as rgc
+from chronograf.layers import Chronos, Kairos
 
-Computes fresh SHA256 checksums
+# 1. Initialize the Kernel
+kernel = rgc.Kernel(tick_rate_hz=1000)
 
-Updates timestamps
+# 2. Define Channels
+motor_sync = kernel.create_channel(Chronos, "MOTOR_CORE", precision=0)
+brain_plan = kernel.create_channel(Kairos,  "PLANNER_V1", precision=1)
 
-Validates structure & consistency
+# 3. The Loop
+@kernel.loop
+def run_cycle(context):
+    # Physical time allows no latency
+    if context.layer == Chronos:
+        actuate_motors()
+    
+    # Cognitive time can dilate
+    elif context.layer == Kairos:
+        if context.is_emergency():
+            # Dilate time: spend more CPU cycles per physical tick
+            kernel.dilate(factor=0.5) 
+            replan_trajectory()
 
-Ensures runtime integrity before deployment
+kernel.start()
 
-📂 Repository Structure
-chronograf/
- ├── src/robotchronograf/            # Python CLI & runtime
- │
- ├── spec/
- │   └── 00_core/
- │       └── chronograf/
- │           ├── layers/             # RGC temporal definition files
- │           │   ├── time_kernel.rcg
- │           │   ├── time_channels.rcg
- │           │   └── time_topology.rcg
- │           │
- │           ├── manifest/
- │           │   └── chronograf_manifest.rcg
- │           │
- │           └── tools/
- │               ├── build_chronograf.py
- │               └── validate_chronograf.py
- │
- ├── LICENSE
- ├── README.md
- └── pyproject.toml
-
-🧪 Status
-
-Chronograf RGC v0.1.0 — Public Draft
-Suitable for research, prototyping, simulation, and academic robotics.
 
 📜 License
 
-Polyform Noncommercial License 1.0.0
-This software is free for noncommercial use.
-Commercial integration requires a separate license agreement.
+This software is released under the Polyform Noncommercial License 1.0.0.
 
-© 2025 – Pasquale Ranieri (RobotChronograf)
+Free for Use: Research, education, personal projects, and non-commercial testing.
+
+Commercial Use: Requires a separate OEM agreement. Contact info@robotchronograf.org.
+
+Concept & Architecture by Pasquale Ranieri.

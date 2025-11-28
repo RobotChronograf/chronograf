@@ -1,18 +1,33 @@
-[project]
-name = "chronograf"
-version = "0.1.0"
-description = "Chronograf (RGC): Robot temporal synchronization and manifest builder."
-readme = "README.md"
-license = { file = "LICENSE" }
-authors = [
-  { name = "Pasquale Ranieri", email = "info@robotchronograf.org" }
-]
-requires-python = ">=3.8"
-dependencies = ["click>=8.0"]
-
-[project.scripts]
-chronograf = "robotchronograf.cli:main"
-
 [build-system]
-requires = ["setuptools", "wheel"]
-build-backend = "setuptools.build_meta"
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "robot-chronograf"
+version = "0.1.0"
+description = "A Multi-Layer Temporal Architecture and Encoding Method for Embodied Artificial Agents."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "Polyform Noncommercial 1.0.0" }
+authors = [
+  { name = "Pasquale Ranieri", email = "info@robotchronograf.org" },
+]
+keywords = ["robotics", "temporal-logic", "middleware", "ros2", "openrgd"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "License :: Other/Proprietary License", # Polyform isn't in the standard PyPI classifiers list yet
+  "Programming Language :: Python :: 3",
+]
+dependencies = [
+  "numpy>=1.21.0",
+  "pydantic>=2.0.0",
+]
+
+[project.urls]
+"Homepage" = "https://robotchronograf.org"
+"Documentation" = "https://github.com/RobotChronograf/chronograf"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/chronograf"]
